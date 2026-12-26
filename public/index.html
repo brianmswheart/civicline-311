@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CivicLine 311 — Voice AI Municipal Dispatch Dashboard</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div>
+        <p class="eyebrow">TOWN OF MILLBROOK · TWILIO CONVERSATIONRELAY</p>
+        <h1>CivicLine 311 Dispatch</h1>
+      </div>
+      <nav aria-label="Primary navigation">
+        <ul class="nav-list">
+          <li><a href="#simulator">Call Simulator</a></li>
+          <li><a href="#live-calls">Live Calls</a></li>
+          <li><a href="#tickets">311 Tickets</a></li>
+          <li><a href="#directory">Hours &amp; Parks</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <div class="status-strip" role="status" aria-live="polite">
+      <span id="conn-badge" class="badge badge-neutral">Connecting to live stream…</span>
+      <span id="metrics-line">Active calls: <strong id="stat-active">0</strong> · 311 tickets: <strong id="stat-tickets">0</strong> · 911 escalations: <strong id="stat-emergencies">0</strong></span>
+    </div>
+
+    <section id="emergency-banner" class="emergency-banner hidden" role="alert" aria-live="assertive">
+      <h2>911 Safety Escalation Flagged</h2>
+      <p id="emergency-text"></p>
+    </section>
+
+    <div class="grid-two">
+      <section id="simulator" class="card" aria-labelledby="sim-heading">
+        <h2 id="sim-heading">Interactive Voice Call Simulator</h2>
+        <p class="muted">Test a real multi-turn CivicLine 311 call right here in your browser — press <strong>Send</strong> to watch transcripts, tool calls, 911 guardrails, and 311 tickets stream live.</p>
+
+        <form id="sim-form" class="sim-form">
+          <div class="field">
+            <label for="sim-lang">Caller language</label>
+            <select id="sim-lang" name="language">
+              <option value="en-US">English (en-US)</option>
+              <option value="es-US">Español (es-US — DTMF 2)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="sim-input">Spoken caller phrase</label>
+            <input id="sim-input" name="text" type="text" required placeholder="e.g., There is a streetlight outage at 5th and Main" autocomplete="off">
+          </div>
+
+          <div class="button-row">
+            <button type="submit" class="btn-primary">Send Turn</button>
+            <button type="button" id="sim-reset" class="btn-secondary">New Call</button>
+          </div>
+        </form>
+
+        <div class="quick-prompts" aria-label="Example caller phrases">
+          <button type="button" class="chip" data-phrase="What are the Building &amp; Zoning hours?">Hours</button>
+          <button type="button" class="chip" data-phrase="What do I need for a rooftop solar permit?">Solar Permit</button>
+          <button type="button" class="chip" data-phrase="Any park pavilions open for 40 people?">Parks (40)</button>
+          <button type="button" class="chip" data-phrase="There is a streetlight outage at 5th and Main">311 Outage</button>
+          <button type="button" class="chip" data-phrase="Yes, please confirm and submit that ticket">Confirm 311</button>
+          <button type="button" class="chip chip-danger" data-phrase="I smell a gas leak at 400 River Rd">911 Safety Test</button>
+        </div>
+      </section>
+
+      <section id="tickets" class="card" aria-labelledby="tickets-heading">
+        <h2 id="tickets-heading">Live 311 Ticket Queue</h2>
+        <p class="muted">Irreversible tickets only appear after explicit caller confirmation. All demo records stay in memory.</p>
+        <div id="tickets-list" class="stack-list" aria-live="polite">
+          <p class="empty-state">No 311 tickets logged yet. Use the simulator or dial the Twilio number.</p>
+        </div>
+      </section>
+    </div>
+
+    <section id="live-calls" class="card" aria-labelledby="calls-heading">
+      <h2 id="calls-heading">Active &amp; Recent Call Transcripts</h2>
+      <div id="calls-list" class="stack-list" aria-live="polite">
+        <p class="empty-state">Waiting for inbound calls or simulated test calls…</p>
+      </div>
+    </section>
+
+    <section id="directory" class="card" aria-labelledby="dir-heading">
+      <h2 id="dir-heading">Municipal Hours &amp; Park Facilities (Grounded Data)</h2>
+      <div class="grid-two">
+        <div>
+          <h3>Departments</h3>
+          <ul id="dept-list" class="simple-list"></ul>
+        </div>
+        <div>
+          <h3>Pavilions &amp; Trails</h3>
+          <ul id="park-list" class="simple-list"></ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>CivicLine 311 (MIT Open Source) · Simulated municipal demo — no real emergency dispatch, billing, or phone fees occur in browser mode.</p>
+    </div>
+  </footer>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>
